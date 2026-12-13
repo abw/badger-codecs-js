@@ -2,15 +2,19 @@ import json   from './Json'
 import yaml   from './Yaml'
 import base64 from './Base64'
 import { fail } from '@abw/badger-utils'
-import { Codec, Config, ConfigObject, Decoder, Encoder } from './types'
+import { Codec, CodecFunction, Config, ConfigObject, Decoder, Encoder } from './types'
 
-export const codecs = {
+export * from './types'
+
+export const codecs: Record<string, CodecFunction> = {
   json, yaml, base64,
   yml: yaml,
   jsn: json,
 }
 
-export const addCodec = (name: string, encode: Encoder, decode: Decoder, config?: Config) =>
+const copyConfig: Config = opts => ({ ...opts })
+
+export const addCodec = (name: string, encode: Encoder, decode: Decoder, config: Config = copyConfig): CodecFunction =>
   codecs[name.toLowerCase()] = () => ({ encode, decode, config })
 
 export const codec = (name: string, options?: ConfigObject) : Codec =>
@@ -18,25 +22,24 @@ export const codec = (name: string, options?: ConfigObject) : Codec =>
     ? codecChain(name, options)
     : (codecs[name.toLowerCase()] || fail(`Invalid codec: ${name}`))(options)
 
-export const codecConfig = (name: string, options: ConfigObject) =>
+export const codecConfig = (name: string, options?: ConfigObject): ConfigObject =>
   codec(name).config(options)
 
-export const codecChain = (chain: string, options: ConfigObject) => {
+export const codecChain = (chain: string, options?: ConfigObject): Codec => {
   const names    = chain.split(/\s*\+\s*/)
   const encoders: Codec[] = names.map( name => codec(name, options) )
   const decoders = [...encoders].reverse()
   const encode: Encoder = data => encoders
-    .reduce(
+    .reduce<unknown>(
       (result, codec) => codec.encode(result),
       data
     ) as string
   const decode: Decoder = data => decoders
-    .reduce(
-      (result, codec) => codec.decode(result),
+    .reduce<unknown>(
+      (result, codec) => codec.decode(result as string),
       data
     )
-  const config: Config = opts => Object.assign({ }, opts)
-  return { encode, decode, config }
+  return { encode, decode, config: copyConfig }
 }
 
 // export default codecs

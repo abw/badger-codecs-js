@@ -1,5 +1,5 @@
 import test from './library/ava-vitest'
-import { codec, addCodec } from '../src/index'
+import { codec, addCodec, Codec } from '../src/index'
 
 test(
   'addCodec()',
@@ -13,7 +13,7 @@ test(
   }
 )
 
-let upper
+let upper: Codec
 
 test(
   'upper codec function',

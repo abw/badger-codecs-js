@@ -9,7 +9,7 @@ test(
 )
 test(
   'json codec decode() function',
-  t => t.is(json.decode('[99,100]')[0], 99)
+  t => t.is((json.decode('[99,100]') as number[])[0], 99)
 )
 
 test(
@@ -25,5 +25,5 @@ test(
 )
 test(
   'jsn codec decode() function',
-  t => t.is(jsn.decode('[99,100]')[0], 99)
+  t => t.is((jsn.decode('[99,100]') as number[])[0], 99)
 )

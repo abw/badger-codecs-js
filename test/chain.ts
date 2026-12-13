@@ -14,7 +14,7 @@ test(
 test(
   'json + base64 codec decode() function',
   t => t.is(
-    jb64.decode('eyJtZXNzYWdlIjoiSGVsbG8gV29ybGQhIn0=').message,
+    (jb64.decode('eyJtZXNzYWdlIjoiSGVsbG8gV29ybGQhIn0=') as { message: string }).message,
     'Hello World!'
   )
 )

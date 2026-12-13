@@ -13,7 +13,7 @@ test(
 )
 test(
   'yaml codec decode() function',
-  t => t.is(yaml.decode('msg: Hello World').msg, 'Hello World')
+  t => t.is((yaml.decode('msg: Hello World') as { msg: string }).msg, 'Hello World')
 )
 
 const yml = codec('yml')
@@ -28,6 +28,6 @@ test(
 )
 test(
   'yml codec decode() function',
-  t => t.is(yml.decode('msg: Hello World').msg, 'Hello World')
+  t => t.is((yml.decode('msg: Hello World') as { msg: string }).msg, 'Hello World')
 )
 

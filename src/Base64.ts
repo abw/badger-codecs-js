@@ -1,7 +1,7 @@
 import { Buffer } from 'node:buffer'
-import { CodecFunction, Config, ConfigObject, Decoder, Encoder } from './types'
+import { CodecFunction, Config, Decoder, Encoder } from './types'
 
-const config: Config  = (config?: ConfigObject) => config
+const config: Config  = opts => ({ ...opts })
 const encode: Encoder = data => Buffer.from(data as string).toString('base64')
 const decode: Decoder = text => Buffer.from(text, 'base64').toString('utf8')
 
