@@ -3,12 +3,12 @@
   "version": "1.3.0",
   "description": "Wrapper functions for encoding/decoding data",
   "type": "module",
-  "main": "dist/badger-codecs.cjs",
+  "main": "dist/badger-codecs.umd.cjs",
   "module": "dist/badger-codecs.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "require": "./dist/badger-codecs.cjs",
+      "require": "./dist/badger-codecs.umd.cjs",
       "import": {
         "types": "./dist/index.d.ts",
         "default": "./dist/badger-codecs.js"

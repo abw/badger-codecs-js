@@ -15,7 +15,6 @@ export default defineConfig({
       entry: 'src/index.ts',
       name: '@abw/badger-codecs',
       fileName: 'badger-codecs',
-      // formats: [ 'es', 'cjs']
     },
     rollupOptions: {
       external: [
