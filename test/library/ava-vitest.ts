@@ -1,4 +1,4 @@
-import { test, expect } from 'vitest'
+import { test, expect, assert } from 'vitest'
 
 // Adapter for running test written for Ava using Vitest.
 // NOTE: this only supports the subset of Ava functions that I'm using.
@@ -15,7 +15,8 @@ const t = {
     expect(Boolean(input)).toBe(true),
   falsy: (input: unknown) =>
     expect(Boolean(input)).toBe(false),
-  throws: (fn: () => unknown, expected: { message?: string } = {}) => {
+  // Like Ava, fails if fn doesn't throw, and returns the error.
+  throws: (fn: () => unknown, expected: { message?: string } = {}): Error => {
     try {
       fn()
     }
@@ -23,14 +24,16 @@ const t = {
       if (expected.message) {
         expect((e as Error).message).toBe(expected.message)
       }
-      return e
+      return e as Error
     }
+    assert.fail('Expected function to throw')
   }
 }
 
 export type AvaAssertions = typeof t
 
+// Returns fn's result so that vitest waits for async tests.
 const AvaVitest = (name: string, fn: (t: AvaAssertions) => unknown) =>
-  test(name, () => { fn(t) })
+  test(name, () => fn(t) as void | Promise<void>)
 
 export default AvaVitest
