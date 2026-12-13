@@ -1,4 +1,4 @@
-import { CodecFunction, Config, Decoder, Encoder } from './types'
+import { CodecFunction, Config, Decoder, Encoder } from './types.js'
 
 const defaults = {
   space: 2

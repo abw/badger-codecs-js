@@ -1,10 +1,10 @@
-import json   from './Json'
-import yaml   from './Yaml'
-import base64 from './Base64'
+import json   from './Json.js'
+import yaml   from './Yaml.js'
+import base64 from './Base64.js'
 import { fail } from '@abw/badger-utils'
-import { Codec, CodecFunction, Config, ConfigObject, Decoder, Encoder } from './types'
+import { Codec, CodecFunction, Config, ConfigObject, Decoder, Encoder } from './types.js'
 
-export * from './types'
+export * from './types.js'
 
 export const codecs: Record<string, CodecFunction> = {
   json, yaml, base64,

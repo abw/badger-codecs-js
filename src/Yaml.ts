@@ -1,5 +1,5 @@
 import { parse, stringify } from 'yaml'
-import { CodecFunction, Config, Decoder, Encoder } from './types'
+import { CodecFunction, Config, Decoder, Encoder } from './types.js'
 
 const defaults = {
   indent: 2

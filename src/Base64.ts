@@ -1,5 +1,5 @@
 import { Buffer } from 'node:buffer'
-import { CodecFunction, Config, Decoder, Encoder } from './types'
+import { CodecFunction, Config, Decoder, Encoder } from './types.js'
 
 const config: Config  = opts => ({ ...opts })
 const encode: Encoder = data => Buffer.from(data as string).toString('base64')
