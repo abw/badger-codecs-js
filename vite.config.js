@@ -1,12 +1,14 @@
 import { defineConfig } from 'vite'
 import { nodePolyfills } from 'vite-plugin-node-polyfills'
 import dts from 'vite-plugin-dts'
+import { writeCjsDeclarations } from './build/cjsDeclarations.js'
 
 export default defineConfig({
   plugins: [
     dts({
       include: ['src'],
       entryRoot: 'src',
+      afterBuild: writeCjsDeclarations,
     }),
     nodePolyfills({
       include: ['buffer']
@@ -21,11 +23,15 @@ export default defineConfig({
     },
     rollupOptions: {
       external: [
+        "@abw/badger-utils",
         "node:buffer",
+        "yaml",
       ],
       output: {
         globals: {
-          'node:buffer': 'node_buffer'
+          '@abw/badger-utils': 'badgerUtils',
+          'node:buffer': 'node_buffer',
+          'yaml': 'YAML'
         }
       }
     }
